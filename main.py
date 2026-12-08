@@ -14,8 +14,15 @@ PREDICTION = (
     "$100 million without a human ever signing a transaction."
 )
 
+MAX_LENGTH = 200  # competition gate: entry must be 1-200 characters
+
 
 def main() -> None:
+    line = PREDICTION.strip()
+    if not line or len(line) > MAX_LENGTH:
+        raise ValueError(
+            f"prediction must be 1-{MAX_LENGTH} characters, got {len(line)}"
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
